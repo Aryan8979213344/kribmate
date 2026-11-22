@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FlatMatch</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B4332'/%3E%3Cpath d='M12 32 32 14l20 18' fill='none' stroke='%23FAF8F5' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='26' cy='38' r='4' fill='%23FAF8F5'/%3E%3Ccircle cx='38' cy='38' r='4' fill='%239BC1A8'/%3E%3C/svg%3E">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light;--bg:#FAF8F5;--cd:#fff;--tx:#1f2a24;--mu:#6b7a72;--ac:#1B4332;--a2:#dcebe1;--bd:#e3e0d8;--bad:#b91c1c;--on:#FAF8F5}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#121a16;--cd:#1a2420;--tx:#ecefe9;--mu:#9baba1;--ac:#9BC1A8;--a2:#26382e;--bd:#2c3a33;--bad:#f87171;--on:#10201a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#121a16;--cd:#1a2420;--tx:#ecefe9;--mu:#9baba1;--ac:#9BC1A8;--a2:#26382e;--bd:#2c3a33;--bad:#f87171;--on:#10201a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:24px}
+main{max-width:520px;margin:auto;padding:14px}h2{margin:4px 0}.mu{color:var(--mu);font-size:13px}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:10px 0}
+label{display:block;font-size:12px;color:var(--mu);margin:10px 0 3px}label.cb{display:flex;gap:8px;font-size:14px;color:var(--tx);align-items:flex-start}
+input,select{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit}input[type=checkbox]{width:auto;margin-top:3px}
+button,.btn{display:block;width:100%;margin-top:8px;padding:10px;border:0;border-radius:10px;background:var(--ac);color:var(--on);font:inherit;font-weight:600;cursor:pointer;text-align:center;text-decoration:none}
+button.g{background:transparent;color:var(--tx);border:1px solid var(--bd)}button.d{background:transparent;color:var(--bad);border:1px solid var(--bad)}button:disabled{opacity:.5}
+.row,.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.chip{border:1px solid var(--bd);border-radius:99px;padding:5px 11px;font-size:13px;cursor:pointer}.chip.on{background:var(--ac);border-color:var(--ac);color:var(--on)}
+.tg{border:1px solid var(--bd);border-radius:99px;padding:2px 9px;font-size:12px}.tags{margin:8px 0}
+.top{display:flex;justify-content:space-between;gap:8px}.pc{font-weight:700;color:var(--ac)}.lk{color:var(--ac);cursor:pointer;font-weight:600}
+.pr{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.av{width:52px;height:52px;border-radius:50%;object-fit:cover;background:var(--a2);color:var(--ac);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;flex:none}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--cd);z-index:6}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;align-items:center;gap:12px;padding:8px 14px;background:var(--cd);border-bottom:1px solid var(--bd)}
+.bar button{width:auto;margin:0;padding:6px 12px;font-size:22px;line-height:1;background:transparent;color:var(--tx);border:1px solid var(--bd)}.bar b{font-size:17px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:7}
+.dr{position:fixed;top:0;left:0;bottom:0;width:78%;max-width:310px;background:var(--cd);z-index:8;padding:calc(16px + env(safe-area-inset-top,0px)) 0 16px;transform:translateX(-100%);visibility:hidden;transition:transform .2s,visibility .2s;overflow-y:auto;border-right:1px solid var(--bd)}.dr.on{transform:none;visibility:visible}
+.dr h3{margin:0 20px 10px;font-size:18px}.mi{display:flex;gap:12px;align-items:center;padding:13px 20px;cursor:pointer;font-size:16px}.mi.on{background:var(--a2);color:var(--ac);font-weight:700}.dr hr{border:0;border-top:1px solid var(--bd);margin:8px 0}
+.ban{height:130px;border-radius:10px;background:var(--bd);display:flex;align-items:center;justify-content:center;color:var(--mu);font-size:13px;margin-bottom:8px;overflow:hidden}.ban img{width:100%;height:100%;object-fit:cover}
+.gal{display:flex;gap:8px;overflow-x:auto;margin-bottom:8px}.gal img{height:190px;width:85%;flex:none;object-fit:cover;border-radius:10px}.th{width:72px;height:72px;object-fit:cover;border-radius:8px;margin-top:6px}
+.msgs{display:flex;flex-direction:column;gap:6px;margin:10px 0}.m{max-width:80%;padding:8px 11px;border-radius:14px;border:1px solid var(--bd);background:var(--cd)}.m.me{align-self:flex-end;background:var(--ac);color:var(--on);border-color:var(--ac)}
+.send{display:flex;gap:8px}.send button{width:auto;margin:0}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;background:#1f2328;color:#fff;padding:9px 14px;border-radius:99px;font-size:13px;opacity:0;transition:.2s;pointer-events:none;max-width:90%;text-align:center;z-index:30}#toast.on{opacity:1}
+main.wide{max-width:980px}.srch{display:flex;gap:8px;align-items:center}.srch input{flex:1}.srch button{width:auto;margin:0;white-space:nowrap}
+.fdesk{display:none}.fmob{display:block}.fp{display:block}.fg{margin-bottom:10px}.fg .row{margin-top:2px}.rng{display:flex;gap:8px;align-items:center}.rng input{width:100%}input[type=range]{padding:0;border:0;background:transparent;margin-top:6px;accent-color:var(--ac)}
+.sheet-ov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:7;display:flex;align-items:flex-end}.sheet{background:var(--cd);width:100%;max-height:88vh;overflow-y:auto;border-radius:16px 16px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+.bd{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--a2);color:var(--ac);white-space:nowrap}.bd.f{background:var(--bad);color:#fff}.dim{opacity:.65}
+@media(min-width:760px){.fdesk{display:block}.fmob{display:none}.fp{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:flex-end}.fg{min-width:190px;margin-bottom:6px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.grid .card{margin:0}}
+
+/* ===== Visual upgrade: layered canvas, hero, elevated surfaces ===== */
+:root{--pg1:#FAF8F5;--pg2:#F1F5F2;--dot:rgba(20,61,43,.075);--cbd:rgba(20,61,43,.08);--barbg:rgba(255,255,255,.84);--btn:linear-gradient(135deg,#1F5C42,#143D2B);
+--sh:0 1px 2px rgba(20,61,43,.05),0 8px 20px -8px rgba(20,61,43,.12),0 18px 36px -18px rgba(20,61,43,.14);--shh:0 2px 4px rgba(20,61,43,.06),0 14px 28px -8px rgba(20,61,43,.18),0 26px 48px -20px rgba(20,61,43,.24);--mu:#56655d}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--pg1:#101813;--pg2:#17231d;--dot:rgba(255,255,255,.05);--cbd:rgba(255,255,255,.09);--barbg:rgba(26,36,32,.86);--btn:var(--ac);--sh:0 1px 2px rgba(0,0,0,.35),0 10px 24px -10px rgba(0,0,0,.55);--shh:0 2px 4px rgba(0,0,0,.4),0 18px 34px -10px rgba(0,0,0,.65);--mu:#a9b8ae}}
+:root[data-theme="dark"]{--pg1:#101813;--pg2:#17231d;--dot:rgba(255,255,255,.05);--cbd:rgba(255,255,255,.09);--barbg:rgba(26,36,32,.86);--btn:var(--ac);--sh:0 1px 2px rgba(0,0,0,.35),0 10px 24px -10px rgba(0,0,0,.55);--shh:0 2px 4px rgba(0,0,0,.4),0 18px 34px -10px rgba(0,0,0,.65);--mu:#a9b8ae}
+html{background:var(--pg1)}
+body{min-height:100vh;background-color:var(--pg1);background-image:radial-gradient(var(--dot) 1px,transparent 1.3px),radial-gradient(900px 480px at 88% -6%,rgba(31,92,66,.08),transparent 62%),linear-gradient(165deg,var(--pg1) 0%,var(--pg2) 100%);background-size:22px 22px,auto,auto;background-repeat:repeat,no-repeat,no-repeat}
+.card{background:var(--cd);border:1px solid var(--cbd);border-radius:16px;box-shadow:var(--sh);transition:transform .18s ease,box-shadow .18s ease}
+.card.lift{cursor:pointer}@media(hover:hover){.card.lift:hover{transform:translateY(-3px);box-shadow:var(--shh)}}
+.bar{background:var(--barbg);-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);border-bottom:1px solid var(--cbd);box-shadow:0 6px 18px -14px rgba(20,61,43,.35)}
+.bar button{background:var(--cd);border-color:var(--cbd)}
+input,select{background:var(--bg);border:1px solid rgba(20,61,43,.16)}input:focus,select:focus{outline:2px solid rgba(31,92,66,.4);outline-offset:1px;border-color:#1F5C42}
+button,.btn{background:var(--btn)}button:not(.g):not(.d):not(:disabled),.btn:not(.g){box-shadow:0 6px 14px -6px rgba(20,61,43,.5)}button.g,button.d{box-shadow:none}
+.chip{background:var(--cd);border-color:rgba(20,61,43,.14);transition:background .15s,border-color .15s}.chip.on{background:var(--btn);border-color:transparent}
+.tg{background:rgba(20,61,43,.05);border-color:transparent}
+.ban{background:linear-gradient(135deg,#e9f0eb,#dbe6de);box-shadow:inset 0 0 0 1px var(--cbd)}.gal img,.th{box-shadow:0 4px 12px -6px rgba(20,61,43,.4)}
+.dr{box-shadow:14px 0 40px -14px rgba(20,61,43,.4)}.ov{-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.sheet-ov{-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}.sheet{border-top:1px solid var(--cbd);box-shadow:0 -14px 40px -10px rgba(20,61,43,.4)}
+.hero{position:relative;overflow:hidden;border-radius:22px;padding:22px 18px 18px;margin:2px 0 14px;color:#fff;background:linear-gradient(135deg,#143D2B 0%,#1F5C42 100%);box-shadow:0 18px 36px -18px rgba(20,61,43,.65),inset 0 1px 0 rgba(255,255,255,.12)}
+.hero .glow{position:absolute;border-radius:50%;pointer-events:none}
+.hero .g1{width:220px;height:220px;right:-80px;top:-120px;background:radial-gradient(circle,rgba(167,243,208,.2),transparent 66%)}
+.hero .g2{width:200px;height:200px;left:-100px;bottom:-130px;background:radial-gradient(circle,rgba(250,248,245,.12),transparent 66%)}
+.hero h2{position:relative;margin:0 0 4px;font-size:25px;color:#fff;letter-spacing:-.2px}.hero p{position:relative;margin:0 0 4px;font-size:14px;color:rgba(255,255,255,.9)}
+.hero .row,.hero .srch{position:relative}.hero .row{margin:10px 0 12px}
+.hero .chip{background:transparent;border-color:rgba(255,255,255,.4);color:#fff}.hero .chip.on{background:#fff;border-color:#fff;color:#143D2B;font-weight:700}
+.hero .srch input{height:48px;border-radius:14px;padding:0 14px;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.4);-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);box-shadow:0 8px 20px -10px rgba(0,0,0,.4)}
+.hero .srch input::placeholder{color:rgba(255,255,255,.94)}.hero .srch input:focus{background:rgba(255,255,255,.18);outline:2px solid rgba(255,255,255,.6);border-color:#fff}
+.hero .srch button{height:48px;border-radius:14px;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.38);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:none}
+@media(max-width:480px){.hero{padding:18px 14px 14px;border-radius:18px}.hero h2{font-size:22px}}
+.sheet>button{position:sticky;bottom:6px;z-index:2}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .ban{background:linear-gradient(135deg,#22332a,#1b2a22);color:#a9b8ae}:root:not([data-theme="light"]) .tg{background:rgba(255,255,255,.07)}:root:not([data-theme="light"]) input,:root:not([data-theme="light"]) select{border-color:rgba(255,255,255,.16)}}
+:root[data-theme="dark"] .ban{background:linear-gradient(135deg,#22332a,#1b2a22);color:#a9b8ae}:root[data-theme="dark"] .tg{background:rgba(255,255,255,.07)}
+
+a{color:var(--ac)}a.mi{color:inherit;text-decoration:none}
+.mod-ov{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(10,30,20,.58);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+.mod{width:100%;max-width:420px;background:var(--cd);border:1px solid var(--cbd);border-radius:20px;box-shadow:var(--shh);padding:22px}.mod h2{margin:0 0 4px}.lk[role=button]{display:inline-block}
+</style></head><body>
+<div id="root"><noscript>FlatMatch needs JavaScript. Please enable it and reload.</noscript></div><div id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script>window.React||document.write('<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"><\/script>')</script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script>window.ReactDOM||document.write('<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"><\/script>')</script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script>window.htm||document.write('<script src="https://unpkg.com/htm@3.1.1/dist/htm.umd.js"><\/script>')</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.109.0"></script>
+<script>window.supabase||document.write('<script src="https://unpkg.com/@supabase/supabase-js@2.109.0"><\/script>')</script>
+<script>
+/* ===== 1. PASTE YOUR TWO SUPABASE VALUES HERE (Project Settings > API). Use the public anon key, never the service_role key. ===== */
+const CFG={url:'https://xokkilgphezineqxjdzt.supabase.co',key:'sb_publishable_0LdBkffgJegXJlI0gbxSpw_FXbxF8co'};
+function fatal(m){document.getElementById('root').innerHTML='<main style="max-width:520px;margin:auto;padding:20px;font:16px system-ui"><h2>FlatMatch could not start</h2><p>'+String(m).replace(/</g,'&lt;')+'</p><p>Check your internet connection or content blocker, then reload the page.</p></main>'}
+const missing=['React','ReactDOM','htm','supabase'].filter(n=>typeof window[n]==='undefined');
+if(missing.length){fatal('These libraries did not load: '+missing.join(', ')+'.');throw new Error('Missing libraries: '+missing.join(', '))}
+const BADURL=(()=>{try{return new URL(CFG.url).hostname.split('.').length<3}catch(e){return true}})();
+
+const {useState,useEffect,useCallback,useRef}=React,h=htm.bind(React.createElement);
+const RESET_URL='https://flatmatch.co.in';   /* the reset email link brings people back here; also add it under Supabase > Authentication > URL Configuration > Redirect URLs */
+let RECOVERY=/[#&?]type=recovery\b/.test(location.hash+location.search);   /* read before supabase-js tidies the address bar */
+const LINKERR=(()=>{const m=(location.hash+location.search).match(/error_code=([^&]+)/);return m?decodeURIComponent(m[1]):null})();
+let sb;try{sb=supabase.createClient((()=>{try{return new URL(CFG.url).origin}catch(e){return CFG.url}})(),CFG.key)}catch(e){fatal('Could not connect to Supabase: '+e.message);throw e}
+sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY'){RECOVERY=true;window.dispatchEvent(new Event('fm-recovery'))}});
+const $=s=>document.querySelector(s),inr=n=>'₹'+Number(n||0).toLocaleString('en-IN'),fst=n=>String(n||'').split(' ')[0];
+const toast=m=>{const t=$('#toast');t.textContent=m;t.className='on';clearTimeout(toast.t);toast.t=setTimeout(()=>t.className='',3200)};
+const run=async(p,ok)=>{const{data,error}=await p;if(error){toast(error.message);return null}if(ok)toast(ok);return data??true};
+const pub=p=>sb.storage.from('listing-photos').getPublicUrl(p).data.publicUrl;
+const shrink=(f,max=900)=>new Promise((res,rej)=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(res,'image/jpeg',.72)};im.onerror=rej;im.src=URL.createObjectURL(f)});
+const Y3=[['yes','Yes'],['no','No'],['pns','Prefer not to say']],Y2=[['yes','Yes'],['no','No']];
+const Q=[
+['sleep','Sleep','Are you a night owl or an early riser?',[['early','Early riser'],['late','Night owl'],['flex','Flexible']]],
+['routine','Day','What does your day look like?',[['wfh','Work from home'],['office','Go to office'],['college','Attend college'],['hybrid','Hybrid']]],
+['noise','Home vibe','Quiet house, or music and TV on?',[['quiet','Quiet'],['some','Some music or TV'],['loud','Music or TV often']]],
+['gatherings','Gatherings','Comfortable with gatherings at home?',[['none','Prefer none'],['small','Small gatherings'],['parties','Parties are fine']]],
+['guests','Guests','How often do you have guests over?',[['rare','Rarely'],['some','Sometimes'],['often','Often']]],
+['has_pets','Has pets','Do you have pets?',Y3],['ok_pets','OK with pets','Comfortable living with pets?',Y2],
+['smoke','Smokes','Do you smoke?',Y3],['drink','Drinks','Do you drink alcohol?',Y3],
+['smoke_ok','OK with smoking','OK with a flatmate who smokes?',Y3],['drink_ok','OK with drinking','OK with a flatmate who drinks?',Y3],
+['food','Food','Are you veg or non-veg?',[['veg','Vegetarian'],['egg','Eggetarian'],['nonveg','Non-vegetarian']]],
+['nonveg_home','Non-veg at home','OK with non-veg cooked at home?',Y2],
+['cooking','Cooks','How often do you cook?',[['daily','Daily'],['some','Sometimes'],['rare','Rarely']]],
+['clean','Tidiness','How tidy are you? (1 relaxed, 5 spotless)',[1,2,3,4,5].map(x=>[String(x),x+'/5'])],
+['chores','Chores','How should chores be handled?',[['share','Share equally'],['rota','Weekly rota'],['help','Hired help']]],
+['stay','Stay','How long do you plan to stay?',[['short','Under 6 months'],['long','6 months or more']]]];
+const KEYS=Q.map(q=>q[0]);
+const N={quiet:0,some:1,loud:2,none:0,small:1,parties:2,rare:0,often:2};
+function score(m,c){const r=[],w=[],add=(x,v,t)=>{w.push([x,v]);if(t&&v>=.85)r.push(t)};
+const near=k=>1-Math.abs((N[m[k]]??1)-(N[c[k]]??1))/2,clash=(d,o)=>d=='yes'&&o=='no'?0:d=='pns'||o=='pns'?.7:1,fc=(a,b)=>a.food=='veg'&&a.nonveg_home=='no'&&b.food!='veg'?.2:1;
+const ov=Math.min(m.bmax,c.bmax)-Math.max(m.bmin,c.bmin);
+add(20,Math.max(0,Math.min(1,(ov+1000)/3000)),'Rent budgets overlap');add(12,m.sleep==c.sleep?1:m.sleep=='flex'||c.sleep=='flex'?.7:.2,'Same sleep routine');add(3,m.routine==c.routine?1:.7);
+add(10,near('noise'),'Similar noise preference');add(8,near('gatherings'),'Same view on gatherings');add(4,near('guests'));add(12,1-Math.abs(m.clean-c.clean)/4,'Similar tidiness');
+add(10,Math.min(clash(c.smoke,m.smoke_ok),clash(m.smoke,c.smoke_ok)),'Smoking preferences fit');add(6,Math.min(clash(c.drink,m.drink_ok),clash(m.drink,c.drink_ok)),'Drinking preferences fit');
+add(6,Math.min(clash(c.has_pets,m.ok_pets),clash(m.has_pets,c.ok_pets)),'Pets are fine for both');const f=Math.min(fc(m,c),fc(c,m));add(8,f<1?f:m.food==c.food?1:.8,'Food habits fit');
+add(4,m.room==c.room?1:.3);add(3,m.stay==c.stay?1:.5);add(3,m.chores==c.chores?1:.6);
+return{s:Math.round(w.reduce((a,[x,v])=>a+x*v,0)*100/w.reduce((a,[x])=>a+x,0)),r}}
+
+/* ---------- legal links + account deletion ---------- */
+function LegalLinks(){return h`<span><a href="terms-of-service.html" target="_blank" rel="noopener">Terms of Service</a> and <a href="privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a></span>`}
+async function deleteAccount(user){if(!confirm('Permanently delete your account, profile photos, flat listings and messages? This cannot be undone.'))return;
+for(const b of['profile-photos','listing-photos']){const{data}=await sb.storage.from(b).list(user.id);if(data?.length)await sb.storage.from(b).remove(data.map(f=>user.id+'/'+f.name))}
+const r=await sb.rpc('delete_my_data');if(r.error)return toast(r.error.message);
+const f=await sb.functions.invoke('delete-account');if(f.error)toast('Your data was deleted, but your login could not be removed automatically. Please email support to finish.');
+await sb.auth.signOut({scope:'local'})}
+/* ---------- small UI pieces ---------- */
+const Inp=({l,v,set,t='text',ph,max})=>h`<label>${l}</label><input type=${t} value=${v??''} placeholder=${ph} maxLength=${max} onChange=${e=>set(e.target.value)}/>`;
+const Ch=({l,v,set,o})=>h`<label>${l}</label><div className="row">${o.map(([k,t])=>h`<span key=${k} className=${'chip'+(v==k?' on':'')} onClick=${()=>set(k)}>${t}</span>`)}</div>`;
+const Back=({f})=>h`<p><span className="lk" onClick=${f}>‹ Back</span></p>`;
+function Av({path,name}){const[u,setU]=useState(null);useEffect(()=>{let on=1;if(path)sb.storage.from('profile-photos').createSignedUrl(path,3600).then(({data})=>on&&setU(data?.signedUrl||null));return()=>{on=0}},[path]);
+return u?h`<img className="av" src=${u} alt=""/>`:h`<span className="av">${(name||'?')[0].toUpperCase()}</span>`}
+function Prof({p,name,s,r}){const g={f:'Woman',m:'Man',o:'Other'}[p.gender];
+return h`<div><div className="pr"><${Av} path=${p.photo_path} name=${name}/><div style=${{flex:1}}><div className="top"><b>${name}</b>${s!=null&&h`<span className="pc">${s}%</span>`}</div><div className="mu">${[p.age&&p.age+' yrs',g,p.role].filter(Boolean).join(' · ')}</div></div></div>
+${p.area&&h`<div className="mu">Looking in ${p.area}</div>`}${p.bio&&h`<p>${p.bio}</p>`}
+<div className="mu">Budget ${inr(p.bmin)}–${inr(p.bmax)}${p.move_in?' · Move-in '+p.move_in:''} · ${p.room=='private'?'Wants a private room':'Fine sharing a room'}</div>
+<div className="tags">${Q.map(q=>{const o=q[3].find(x=>x[0]==p[q[0]]);return o&&h`<span key=${q[0]} className="tg">${q[1]}: ${o[1]}</span>`})}</div>${r&&r.length>0&&h`<p className="mu">Why you match: ${r.join(' · ')}</p>`}</div>`}
+
+/* ---------- sign in / sign up / forgot password ---------- */
+function Auth(){const[m,setM]=useState(LINKERR?'forgot':'in'),[e,setE]=useState(''),[p,setP]=useState(''),[p2,setP2]=useState(''),[bz,setBz]=useState(false),[sent,setSent]=useState(false),[cool,setCool]=useState(0);
+useEffect(()=>{if(cool<=0)return;const t=setTimeout(()=>setCool(c=>c-1),1000);return()=>clearTimeout(t)},[cool]);
+useEffect(()=>{if(LINKERR)toast('That reset link has expired or was already used. Please request a new one.')},[]);
+const go=async()=>{if(!/^\S+@\S+\.\S+$/.test(e))return toast('Enter a valid email');if(p.length<8)return toast('Password must be at least 8 characters');if(m=='up'&&p!=p2)return toast('Passwords do not match');
+setBz(true);const c={email:e.trim().toLowerCase(),password:p};
+if(m=='up'){const{data,error}=await sb.auth.signUp(c);if(error)toast(error.message);else if(!data.session){toast('Check your email to confirm, then sign in');setM('in')}}
+else{const{error}=await sb.auth.signInWithPassword(c);if(error)toast(error.message=='Invalid login credentials'?'Wrong email or password':error.message)}setBz(false)};
+const reset=async()=>{if(!/^\S+@\S+\.\S+$/.test(e))return toast('Enter the email you signed up with');setBz(true);
+const{error}=await sb.auth.resetPasswordForEmail(e.trim().toLowerCase(),{redirectTo:RESET_URL});setBz(false);
+if(error)return toast(error.status==429||/rate limit/i.test(error.message)?'Too many requests. Please wait a few minutes and try again.':error.message);setSent(true);setCool(60)};
+const toForgot=()=>{setM('forgot');setSent(false)};
+return h`<main><h2>🏠 FlatMatch</h2><p className="mu">Find flatmates who fit your lifestyle.</p>${BADURL&&h`<div className="card" style=${{borderColor:'var(--bad)'}}><b>⚠️ Supabase URL looks incomplete</b><p className="mu">It should look like https://YOUR-PROJECT-NAME.supabase.co (Supabase, Project Settings, API). Edit the CFG line near the top of index.html, otherwise sign in cannot reach your database.</p></div>`}
+${m=='forgot'?h`<div className="card"><b>Reset your password</b>
+${sent?h`<p>✅ If an account exists for <b>${e.trim()}</b>, we have sent a link to reset your password. Open it on this device to choose a new one.</p><p className="mu">Nothing arrived? Check your spam folder, or wait a minute and resend.</p><button disabled=${cool>0||bz} onClick=${reset}>${cool>0?'Resend in '+cool+'s':'Resend link'}</button>`
+:h`<p className="mu">Enter your email and we will send you a link to set a new password.</p><${Inp} l="Email" v=${e} set=${setE} t="email"/><button disabled=${bz} onClick=${reset}>${bz?'Sending…':'Send reset link'}</button>`}
+<button className="g" onClick=${()=>{setM('in');setSent(false)}}>Back to sign in</button></div>`
+:h`<div className="card"><b>${m=='up'?'Create your account':'Sign in'}</b>
+<${Inp} l="Email" v=${e} set=${setE} t="email"/><${Inp} l="Password (at least 8 characters)" v=${p} set=${setP} t="password"/>${m=='in'&&h`<p style=${{textAlign:'right',margin:'8px 0 0'}}><span className="lk" role="button" tabIndex="0" onClick=${toForgot} onKeyDown=${ev=>ev.key=='Enter'&&toForgot()}>Forgot password?</span></p>`}${m=='up'&&h`<${Inp} l="Confirm password" v=${p2} set=${setP2} t="password"/>`}
+<button disabled=${bz} onClick=${go}>${bz?'Please wait…':m=='up'?'Create account':'Sign in'}</button><button className="g" onClick=${()=>setM(m=='up'?'in':'up')}>${m=='up'?'I already have an account':'New here? Create an account'}</button></div>`}
+<p className="mu">By continuing you agree to our <${LegalLinks}/>.</p></main>`}
+/* ---------- Set New Password (opens after the email link: PASSWORD_RECOVERY) ---------- */
+function SetPw({done}){const[p,setP]=useState(''),[p2,setP2]=useState(''),[bz,setBz]=useState(false),[err,setErr]=useState('');
+const save=async()=>{setErr('');if(p.length<8)return setErr('Password must be at least 8 characters.');if(p!=p2)return setErr('The two passwords do not match.');
+setBz(true);const{error}=await sb.auth.updateUser({password:p});setBz(false);
+if(error)return setErr(/session/i.test(error.message)?'This reset link has expired or was already used. Please cancel and request a new one.':/same|different/i.test(error.message)?'Please choose a password you have not used before.':error.message);done(true)};
+return h`<div className="mod-ov" role="dialog" aria-modal="true" aria-labelledby="npt"><div className="mod"><h2 id="npt">Set New Password</h2><p className="mu">Choose a new password for your FlatMatch account.</p>
+<${Inp} l="New password (at least 8 characters)" v=${p} set=${setP} t="password"/><${Inp} l="Confirm new password" v=${p2} set=${setP2} t="password"/>
+${err&&h`<p role="alert" style=${{color:'var(--bad)',fontSize:14}}>${err}</p>`}
+<button disabled=${bz} onClick=${save}>${bz?'Updating…':'Update password'}</button><button className="g" onClick=${()=>done(false)}>Cancel</button></div></div>`}
+
+/* ---------- profile form (create + edit) ---------- */
+function Form({me,user,done,cancel}){const[f,setF]=useState(()=>({gpref:'any',room:'private',bmin:6000,bmax:12000,...(me||{})})),[ad,setAd]=useState(!!me),[tm,setTm]=useState(!!me),[ph,setPh]=useState(null),[pu,setPu]=useState(null);
+const s=k=>v=>setF(x=>({...x,[k]:v}));
+const pick=async e=>{const fl=e.target.files[0];if(!fl)return;try{const b=await shrink(fl,500);setPh(b);setPu(URL.createObjectURL(b))}catch(x){toast('Could not read that image')}};
+const save=async()=>{for(const k of['name','age','gender','city',...KEYS])if(!f[k])return toast('Please fill: '+(Q.find(q=>q[0]==k)?.[1]||k));
+if(+f.age<18)return toast('You must be 18 or older');if(!ad||!tm)return toast('Please confirm your age and accept the Terms');
+let photo_path=f.photo_path||null;if(ph){const path=user.id+'/avatar.jpg';if(!await run(sb.storage.from('profile-photos').upload(path,ph,{contentType:'image/jpeg',upsert:true})))return;photo_path=path}
+const row={id:user.id,name:f.name.trim(),age:+f.age,gender:f.gender,role:f.role||null,bio:f.bio||null,city:f.city.trim(),gpref:f.gpref,bmin:+f.bmin,bmax:+f.bmax,move_in:f.move_in||null,room:f.room,photo_path,is_adult:true,accepted_terms_at:me?.accepted_terms_at||new Date().toISOString()};
+KEYS.forEach(k=>row[k]=k=='clean'?+f[k]:f[k]);if(await run(sb.from('profiles').upsert(row),'Profile saved'))done()};
+return h`<main><h2>${me?'Edit your profile':'About you'}</h2><p className="mu">Others searching your area see your first name, intro and these answers. Your photo and full name appear only after you connect.</p>
+<div className="card"><div className="pr"><${pu?'img':Av} ...${pu?{className:'av',src:pu}:{path:f.photo_path,name:f.name}}/><label className="btn g" style=${{margin:0}}>${f.photo_path||pu?'Change photo':'Upload profile photo'}<input type="file" accept="image/*" hidden onChange=${pick}/></label></div>
+<${Inp} l="Full name" v=${f.name} set=${s('name')}/><${Inp} l="Age" v=${f.age} set=${s('age')} t="number"/><${Ch} l="I am" v=${f.gender} set=${s('gender')} o=${[['f','Woman'],['m','Man'],['o','Other']]}/>
+<${Inp} l="What do you do? (optional)" v=${f.role} set=${s('role')} ph="Software engineer, CA student…"/><${Inp} l="Short intro (max 200 characters)" v=${f.bio} set=${s('bio')} max=${200}/>
+<${Inp} l="Your home city" v=${f.city} set=${s('city')}/><${Ch} l="Flatmate preference" v=${f.gpref} set=${s('gpref')} o=${[['any','Anyone'],['women','Women only'],['men','Men only']]}/></div>
+<div className="card"><${Inp} l="Rent min (₹/month)" v=${f.bmin} set=${s('bmin')} t="number"/><${Inp} l="Rent max (₹/month)" v=${f.bmax} set=${s('bmax')} t="number"/><${Inp} l="Move-in date (optional)" v=${f.move_in} set=${s('move_in')} t="date"/><${Ch} l="Room" v=${f.room} set=${s('room')} o=${[['private','Private room'],['sharing','Sharing is fine']]}/></div>
+<div className="card"><b>Lifestyle</b>${Q.map(q=>h`<${Ch} key=${q[0]} l=${q[2]} v=${f[q[0]]} set=${s(q[0])} o=${q[3]}/>`)}</div>
+<div className="card">${!me&&h`<label className="cb"><input type="checkbox" checked=${ad} onChange=${e=>setAd(e.target.checked)}/> I am 18 or older.</label><label className="cb"><input type="checkbox" checked=${tm} onChange=${e=>setTm(e.target.checked)}/> I accept the <a href="terms-of-service.html" target="_blank" rel="noopener">Terms of Service</a> and <a href="privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a>. I agree that my first name, age, intro, budget and lifestyle answers are shown to people searching the same area, and that my full profile and photo are shown to people I connect with.</label>`}
+<button onClick=${save}>${me?'Save changes':'Save and continue'}</button>${cancel&&h`<button className="g" onClick=${cancel}>Cancel</button>`}</div>${me&&h`<div className="card"><b>Danger zone</b><p className="mu">Permanently deletes your account, profile photos, flat listings and messages. This cannot be undone.</p><button className="d" onClick=${()=>deleteAccount(user)}>Delete account permanently</button></div>`}</main>`}
+
+/* ---------- People ---------- */
+function People({me,user,setView}){const[areas,setAreas]=useState([]),[sel,setSel]=useState(null),[rows,setRows]=useState([]),[st,setSt]=useState({}),[city,setCity]=useState(''),[loc,setLoc]=useState('');
+const load=useCallback(async pick=>{if(!me)return;const{data:ar}=await sb.from('area_searches').select('id,city,locality').gt('expires_at',new Date().toISOString()).order('created_at');
+const list=ar||[];setAreas(list);const cur=list.find(a=>a.id==(pick||sel))||list[0];setSel(cur?.id||null);if(!cur)return setRows([]);
+const[{data:f},{data:cs}]=await Promise.all([sb.rpc('discover_profiles',{p_city:cur.city,p_locality:cur.locality}),sb.from('connections').select('id,from_id,to_id,status')]);
+const by={};(cs||[]).forEach(c=>by[c.from_id==user.id?c.to_id:c.from_id]=c);setSt(by);const want=me.gpref=='women'?'f':me.gpref=='men'?'m':null;
+setRows((f||[]).filter(p=>(!want||p.gender==want)&&!(by[p.id]?.to_id==user.id&&by[p.id]?.status=='requested')).map(p=>({p,...score(me,p)})).sort((a,b)=>b.s-a.s))},[me,sel,user.id]);
+useEffect(()=>{load()},[load]);
+if(!me)return h`<main><h2>Find flatmates</h2><p className="mu">People you connect with see your profile and answers, so please create it first. You can browse Flats without a profile.</p><button onClick=${()=>setView({t:'edit'})}>Create my profile</button></main>`;
+const add=async()=>{if(!city.trim())return toast('Enter a city');const id=await run(sb.rpc('join_area',{p_city:city,p_locality:loc}),'You are now visible to people searching there');if(id){setCity('');setLoc('');load(id===true?null:id)}};
+const lab=a=>(a.locality?a.locality+', ':'')+a.city;const cur=areas.find(a=>a.id==sel);
+return h`<main><section className="hero"><span className="glow g1"></span><span className="glow g2"></span><h2>Where are you looking?</h2><p>Add up to 3 areas. Your profile is shown only to others searching the same area.</p></section>
+<div className="row">${areas.map(a=>h`<span key=${a.id} className=${'chip'+(sel==a.id?' on':'')}><span onClick=${()=>setSel(a.id)}>${lab(a)}</span> <span onClick=${async()=>{await sb.from('area_searches').delete().eq('id',a.id);load()}}>✕</span></span>`)}</div>
+<${Inp} l="City" v=${city} set=${setCity} ph="e.g. Dehradun"/><${Inp} l="Area (optional)" v=${loc} set=${setLoc} ph="e.g. Rajpur Road"/><button onClick=${add}>Search this area and show my profile</button>
+${areas.length>0&&h`<button className="g" onClick=${async()=>{await sb.from('area_searches').delete().eq('user_id',user.id);toast('You are hidden from everyone');load()}}>Hide my profile from everyone</button>`}
+<button className="g" onClick=${()=>setView({t:'edit'})}>Edit my profile</button>
+<p className="mu" style=${{marginTop:12}}>${cur?'People also searching '+lab(cur)+':':'Add an area to see people searching there.'}</p>${cur&&!rows.length&&h`<p className="mu">No one else is searching here yet. You are visible to new people as they join.</p>`}
+${rows.map(({p,s,r})=>{const c=st[p.id],full=c?.status=='accepted';return h`<div className="card" key=${p.id}><${Prof} p=${p} name=${p.first_name} s=${s} r=${r}/>
+${!c&&h`<button onClick=${async()=>{const d=await run(sb.rpc('show_interest',{target:p.id}));if(d==='accepted')toast('It’s a match! Open Inbox to chat.');else if(d)toast('Interest sent');load()}}>Show interest</button>`}
+${c?.status=='requested'&&h`<p className="mu">Interest sent. Waiting for their reply.</p>`}${full&&h`<button onClick=${()=>setView({t:'chat',id:c.id,name:p.first_name})}>Open chat</button>`}
+<button className="g" style=${{width:'auto'}} onClick=${async()=>{await sb.from('reports').insert({reporter:user.id,reported:p.id,reason:'Reported from area card'});await sb.from('blocks').insert({blocker:user.id,blocked:p.id});load()}}>Report and block</button></div>`})}</main>`}
+
+/* ---------- Incoming Requests (flat owner) ---------- */
+function Incoming({user,me,lid,all,setView}){const[rows,setRows]=useState([]),[bz,setBz]=useState(null);
+const load=useCallback(async()=>{let q=sb.from('listing_inquiries').select('id,listing_id,seeker_id,status,listings(title)').neq('seeker_id',user.id).in('status',all?['requested','accepted']:['requested']).order('created_at',{ascending:false});if(lid)q=q.eq('listing_id',lid);
+const{data}=await q;const ids=[...new Set((data||[]).map(x=>x.seeker_id))];const{data:ps}=ids.length?await sb.from('profiles').select('*').in('id',ids):{data:[]};const by=new Map((ps||[]).map(p=>[p.id,p]));
+setRows((data||[]).map(x=>({...x,p:by.get(x.seeker_id)})).filter(x=>x.p))},[user.id,lid,all]);
+useEffect(()=>{load();const t=setInterval(load,20000);return()=>clearInterval(t)},[load]);
+const reply=async(r,accept)=>{setBz(r.id);const ok=await run(sb.rpc('respond_inquiry',{iid:r.id,accept}),accept?'Accepted. Chat and address are unlocked for '+fst(r.p.name)+'.':'Request declined');setBz(null);if(ok)load()};
+const openChat=async r=>{const{data}=await sb.from('connections').select('id').or('from_id.eq.'+r.seeker_id+',to_id.eq.'+r.seeker_id).eq('status','accepted').limit(1);if(data&&data[0])setView({t:'chat',id:data[0].id,name:r.p.name});else toast('Chat is not ready yet. Please try again.')};
+const pend=rows.filter(r=>r.status=='requested'),acc=rows.filter(r=>r.status=='accepted');
+return h`<div>${!pend.length&&h`<p className="mu">No pending requests.</p>`}
+${pend.map(r=>{const x=me?score(me,r.p):{};return h`<div className="card" key=${r.id}>${!lid&&h`<p className="mu">Wants to see “${r.listings?.title}”</p>`}<${Prof} p=${r.p} name=${r.p.name} s=${x.s} r=${x.r}/>
+<button disabled=${bz==r.id} onClick=${()=>reply(r,true)}>Accept</button><button className="g" disabled=${bz==r.id} onClick=${()=>reply(r,false)}>Decline</button></div>`})}
+${all&&acc.length>0&&h`<p className="mu" style=${{marginTop:10}}>Accepted</p>`}${all&&acc.map(r=>h`<div className="card top" key=${r.id}><span><b>${r.p.name}</b> <span className="mu">· accepted</span></span><span className="lk" onClick=${()=>openChat(r)}>Open chat ›</span></div>`)}</div>`}
+/* ---------- Inbox ---------- */
+function Inbox({me,user,setView}){const[req,setReq]=useState([]),[chats,setChats]=useState([]);
+const load=useCallback(async()=>{const{data:cs}=await sb.from('connections').select('id,from_id,to_id,status').in('status',['requested','accepted']);
+const want=(cs||[]).filter(c=>c.status=='accepted'||c.to_id==user.id),oth=c=>c.from_id==user.id?c.to_id:c.from_id;
+const{data:ps}=await sb.from('profiles').select('*').in('id',want.map(oth));const by=new Map((ps||[]).map(p=>[p.id,p]));
+const items=want.map(c=>({c,p:by.get(oth(c))})).filter(x=>x.p);setReq(items.filter(x=>x.c.status=='requested'));setChats(items.filter(x=>x.c.status=='accepted'));},[user.id]);
+useEffect(()=>{load()},[load]);
+return h`<main><h2>Incoming Requests</h2><p className="mu">People who want to see your flats. Accept to unlock chat and your address.</p><${Incoming} user=${user} me=${me} setView=${setView}/>
+<h2 style=${{marginTop:14}}>Flatmate requests</h2>${!req.length&&h`<p className="mu">No new flatmate requests.</p>`}
+${req.map(({c,p})=>{const x=me?score(me,p):{};return h`<div className="card" key=${c.id}><${Prof} p=${p} name=${p.name} s=${x.s} r=${x.r}/><button onClick=${async()=>{await run(sb.rpc('respond_request',{cid:c.id,accept:true}),'Accepted. Chat is open.');load()}}>Looks good, accept</button><button className="g" onClick=${async()=>{await run(sb.rpc('respond_request',{cid:c.id,accept:false}));load()}}>Not for me</button>
+<button className="d" onClick=${async()=>{await sb.from('reports').insert({reporter:user.id,reported:p.id,reason:'Reported from request'});await sb.from('blocks').insert({blocker:user.id,blocked:p.id});load()}}>Report and block</button></div>`})}
+<h2 style=${{marginTop:14}}>Chats</h2>${!chats.length&&h`<p className="mu">Accepted matches and flat owners appear here.</p>`}
+${chats.map(({c,p})=>h`<div className="card top" key=${c.id}><b>${p.name}</b><span className="lk" onClick=${()=>setView({t:'chat',id:c.id,name:p.name})}>Open chat ›</span></div>`)}</main>`}
+
+/* ---------- Chat (live) ---------- */
+function Chat({v,user,back}){const id=v.id,[ms,setMs]=useState([]),[tx,setTx]=useState(''),[ph,setPh]=useState(''),[cs,setCs]=useState({}),[cn,setCn]=useState(null),end=useRef();
+const load=useCallback(async()=>{const[a,b,c]=await Promise.all([sb.from('connections').select('*').eq('id',id).single(),sb.from('messages').select('*').eq('connection_id',id).order('created_at'),sb.from('call_shares').select('user_id,phone').eq('connection_id',id)]);
+setCn(a.data);setMs(b.data||[]);setCs(Object.fromEntries((c.data||[]).map(x=>[x.user_id,x.phone])))},[id]);
+useEffect(()=>{load();const ch=sb.channel('chat-'+id).on('postgres_changes',{event:'INSERT',schema:'public',table:'messages',filter:'connection_id=eq.'+id},p=>setMs(m=>m.some(x=>x.id==p.new.id)?m:[...m,p.new])).subscribe();return()=>{sb.removeChannel(ch)}},[id,load]);
+useEffect(()=>{end.current?.scrollIntoView()},[ms]);
+const send=async()=>{const body=tx.trim();if(!body)return;setTx('');const d=await run(sb.from('messages').insert({connection_id:id,sender:user.id,body}).select().single());if(d&&d!==true)setMs(m=>m.some(x=>x.id==d.id)?m:[...m,d])};
+const theirs=cn&&cs[cn.from_id==user.id?cn.to_id:cn.from_id];
+return h`<main><${Back} f=${back}/><b>${v.name}</b><div className="card"><p className="mu">Meet in a public place first. Never send money in advance.</p>
+${theirs?h`<a className="btn" href=${'tel:'+theirs.replace(/\s/g,'')}>📞 Call ${fst(v.name)}</a>`:h`<p className="mu">${fst(v.name)} hasn’t shared a number yet.</p>`}
+${cs[user.id]?h`<p className="mu">You shared your number with them.</p>`:h`<${Inp} l="Share my number (only with this person)" v=${ph} set=${setPh} t="tel" ph="+91…"/><button className="g" onClick=${async()=>{if(!/^\+?\d{10,13}$/.test(ph.trim()))return toast('Enter a valid phone number');if(await run(sb.from('call_shares').upsert({connection_id:id,user_id:user.id,phone:ph.trim()}))){setPh('');load()}}}>Share my number</button>`}</div>
+<div className="msgs">${ms.map(m=>h`<div key=${m.id} className=${'m'+(m.sender==user.id?' me':'')}>${m.body}</div>`)}<div ref=${end}></div></div>
+<div className="send"><input value=${tx} placeholder="Type a message" onChange=${e=>setTx(e.target.value)} onKeyDown=${e=>e.key=='Enter'&&send()}/><button onClick=${send}>Send</button></div></main>`}
+
+/* ---------- Flats ---------- */
+const BHK=[['1rk','1 RK'],['1bhk','1 BHK'],['2bhk','2 BHK'],['3bhk','3 BHK'],['4plus','4+ BHK']],FURN=[['unfurnished','Unfurnished'],['semi','Semi-Furnished'],['furnished','Fully Furnished']],
+TEN=[['family','Family'],['bachelor_male','Bachelors - Male'],['bachelor_female','Bachelors - Female'],['any','Any']],AVAIL=[['immediate','Immediate'],['15days','Within 15 Days'],['30days','Within 30 Days']],
+PTYPE=[['apartment','Apartment'],['independent','Independent House/Floor'],['gated','Gated Society']],ST={active:'Available',filled:'Filled',closed:'Closed'};
+const lab=(a,v)=>(a.find(x=>x[0]==v)||[0,v||'—'])[1],tog=(a,x)=>a.includes(x)?a.filter(y=>y!=x):[...a,x];
+const bhkOf=l=>l.bhk_type?lab(BHK,l.bhk_type):({room:'1 RK',house:'House'}[l.kind]||String(l.kind||'').toUpperCase()||'—');
+const tenOf=l=>(l.preferred_tenants&&l.preferred_tenants.length?l.preferred_tenants:['any']).map(x=>lab(TEN,x)).join(' · ');
+const F0={bhk:[],min:'',max:'',furn:[],ten:[],av:'',pt:[],p2:false,pc:false,fl:false};
+const nFilt=f=>[f.bhk.length,f.min||f.max,f.furn.length,f.ten.length,f.av,f.pt.length,f.p2||f.pc,f.fl].filter(Boolean).length;
+const Gal=({l})=>l.photos&&l.photos.length?h`<div className="gal">${l.photos.map(p=>h`<img key=${p} src=${pub(p)} alt=""/>`)}</div>`:h`<div className="ban">No photo yet</div>`;
+const Pills=({o,v,on})=>h`<div className="row">${o.map(([k,t])=>h`<span key=${k} className=${'chip'+(v.includes(k)?' on':'')} onClick=${()=>on(k)}>${t}</span>`)}</div>`;
+async function setLst(id,status){return run(sb.from('listings').update({status}).eq('id',id),status=='filled'?'Marked as filled':status=='active'?'Listing is live again':'Listing closed')}
+async function delLst(l){if(!confirm('Delete this listing permanently? Its address, requests and photos will also be removed.'))return false;
+const d=await run(sb.from('listings').delete().eq('id',l.id).select('id'));if(!Array.isArray(d)||!d.length){if(d)toast('Could not delete this listing');return false}
+if(l.photos&&l.photos.length)await sb.storage.from('listing-photos').remove(l.photos);toast('Listing deleted');return true}
+function Filters({f,set,clear}){const t=(k,x)=>set({...f,[k]:tog(f[k],x)});
+return h`<div className="fp">
+<div className="fg"><label>BHK Type</label><${Pills} o=${BHK} v=${f.bhk} on=${x=>t('bhk',x)}/></div>
+<div className="fg"><label>Budget (₹ per month)</label><div className="rng"><input type="number" placeholder="Min" value=${f.min} onChange=${e=>set({...f,min:e.target.value})}/><span className="mu">to</span><input type="number" placeholder="Max" value=${f.max} onChange=${e=>set({...f,max:e.target.value})}/></div>
+<input type="range" min="0" max="100000" step="1000" value=${+f.max||100000} onChange=${e=>set({...f,max:+e.target.value>=100000?'':e.target.value})}/></div>
+<div className="fg"><label>Furnishing</label><${Pills} o=${FURN} v=${f.furn} on=${x=>t('furn',x)}/></div>
+<div className="fg"><label>Preferred tenants</label><${Pills} o=${TEN} v=${f.ten.length?f.ten:['any']} on=${x=>set({...f,ten:x=='any'?[]:tog(f.ten,x)})}/></div>
+<div className="fg"><label>Availability</label><${Pills} o=${AVAIL} v=${f.av?[f.av]:[]} on=${x=>set({...f,av:f.av==x?'':x})}/></div>
+<div className="fg"><label>Property type</label><${Pills} o=${PTYPE} v=${f.pt} on=${x=>t('pt',x)}/></div>
+<div className="fg"><label>Parking needed</label><${Pills} o=${[['p2','Two-wheeler'],['pc','Car']]} v=${[f.p2&&'p2',f.pc&&'pc'].filter(Boolean)} on=${x=>set({...f,[x]:!f[x]})}/></div>
+<div className="fg"><label>Status</label><${Pills} o=${[['fl','Show filled flats too']]} v=${f.fl?['fl']:[]} on=${()=>set({...f,fl:!f.fl})}/></div>
+<div className="fg"><button className="g" style=${{margin:0}} onClick=${clear}>Clear all filters</button></div></div>`}
+function FlatCard({l,go,children}){const off=l.status!='active';
+return h`<div className=${'card'+(off?' dim':'')+(go?' lift':'')} onClick=${go}><div className="ban">${l.photos&&l.photos[0]?h`<img src=${pub(l.photos[0])} alt=""/>`:'No photo yet'}</div>
+<div className="top"><b>${l.title}</b><span className=${'bd'+(off?' f':'')}>${ST[l.status]||l.status}</span></div>
+<div className="mu">${bhkOf(l)}${l.property_type?' · '+lab(PTYPE,l.property_type):''} · ${l.locality}, ${l.city}</div>
+<div className="top"><b className="pc">${inr(l.rent)}/month</b><span className="mu">${l.furnishing?lab(FURN,l.furnishing):''}</span></div>
+<div className="tags">${l.availability&&h`<span className="tg">${lab(AVAIL,l.availability)}</span>`}<span className="tg">${tenOf(l)}</span>${l.parking_two_wheeler&&h`<span className="tg">Two-wheeler parking</span>`}${l.parking_car&&h`<span className="tg">Car parking</span>`}</div>${children}</div>`}
+function Flats({user,setView}){const[q,setQ]=useState(''),[f,setF]=useState(F0),[L,setL]=useState([]),[n,setN]=useState(null),[open,setOpen]=useState(false),[tab,setTab]=useState('browse'),[mine,setMine]=useState([]),seq=useRef(0);
+const search=useCallback(async()=>{const id=++seq.current;
+let x=sb.from('listings').select('*',{count:'exact'}).in('status',f.fl?['active','filled']:['active']).order('created_at',{ascending:false}).limit(100);
+const s=q.trim().replace(/[,()*%]/g,' ').trim();if(s)x=x.or('locality.ilike.*'+s+'*,city.ilike.*'+s+'*');
+if(f.bhk.length)x=x.in('bhk_type',f.bhk);if(+f.min>0)x=x.gte('rent',+f.min);if(+f.max>0)x=x.lte('rent',+f.max);if(f.furn.length)x=x.in('furnishing',f.furn);
+if(f.ten.length)x=x.overlaps('preferred_tenants',[...f.ten,'any']);if(f.av)x=x.in('availability',AVAIL.slice(0,AVAIL.findIndex(a=>a[0]==f.av)+1).map(a=>a[0]));
+if(f.pt.length)x=x.in('property_type',f.pt);if(f.p2)x=x.eq('parking_two_wheeler',true);if(f.pc)x=x.eq('parking_car',true);
+const{data,count,error}=await x;if(id!=seq.current)return;if(error)return toast(error.message);setL(data||[]);setN(count??(data||[]).length)},[q,f]);
+useEffect(()=>{if(tab!='browse')return;const t=setTimeout(search,300);return()=>clearTimeout(t)},[search,tab]);
+const loadMine=useCallback(async()=>{const{data}=await sb.from('listings').select('*').eq('owner_id',user.id).order('created_at',{ascending:false});setMine(data||[])},[user.id]);
+useEffect(()=>{if(tab=='mine')loadMine()},[tab,loadMine]);
+const k=nFilt(f),filt=h`<${Filters} f=${f} set=${setF} clear=${()=>setF(F0)}/>`;
+return h`<main className="wide"><section className="hero"><span className="glow g1"></span><span className="glow g2"></span><h2>Find your flat</h2><p>Every listing is posted directly by the owner. Zero brokerage.</p>
+<div className="row" style=${{margin:'10px 0 12px'}}><span className=${'chip'+(tab=='browse'?' on':'')} onClick=${()=>setTab('browse')}>Browse flats</span><span className=${'chip'+(tab=='mine'?' on':'')} onClick=${()=>setTab('mine')}>My flats</span></div>
+${tab=='browse'&&h`<div className="srch"><input value=${q} placeholder="Search area or locality…" onChange=${e=>setQ(e.target.value)}/><button className="g fmob" onClick=${()=>setOpen(true)}>Filters${k?' ('+k+')':''}</button></div>`}</section>
+${tab=='browse'?h`<div>
+<div className="fdesk card">${filt}</div>
+<p className="mu"><b>${n==null?'…':n}</b> ${n==1?'flat':'flats'} found${n>=100?' (showing the newest 100)':''}</p>
+<div className="grid">${L.map(l=>h`<${FlatCard} key=${l.id} l=${l} go=${()=>setView({t:'lst',id:l.id})}/>`)}</div>${n===0&&h`<p className="mu">No flats match. Try another area or clear some filters.</p>`}
+${open&&h`<div className="sheet-ov" onClick=${()=>setOpen(false)}><div className="sheet" onClick=${e=>e.stopPropagation()}><div className="top"><b>Filters</b><span className="lk" onClick=${()=>setOpen(false)}>Close ✕</span></div>${filt}<button onClick=${()=>setOpen(false)}>Show ${n??0} ${n==1?'flat':'flats'}</button></div></div>`}</div>`
+:h`<div><button onClick=${()=>setView({t:'post'})}>Post your flat</button>${!mine.length&&h`<p className="mu">You have not posted a flat yet.</p>`}
+<div className="grid">${mine.map(l=>h`<${FlatCard} key=${l.id} l=${l}><div className="row" style=${{marginTop:8}}><button className="g" style=${{width:'auto',margin:0}} onClick=${()=>setView({t:'lst',id:l.id})}>View</button><button className="g" style=${{width:'auto',margin:0}} onClick=${()=>setView({t:'post',edit:l.id})}>Edit</button>
+<button className="g" style=${{width:'auto',margin:0}} onClick=${async()=>{if(await setLst(l.id,l.status=='active'?'filled':'active'))loadMine()}}>${l.status=='active'?'Mark as filled':'Reopen'}</button><button className="d" style=${{width:'auto',margin:0}} onClick=${async()=>{if(await delLst(l))loadMine()}}>Delete</button></div><//>`)}</div></div>`}</main>`}
+function Listing({id,user,me,need,back,setView}){const[l,setL]=useState(null),[ad,setAd]=useState(null),[iq,setIq]=useState(null),[cid,setCid]=useState(null),[own,setOwn]=useState(null);
+const load=useCallback(async()=>{const{data}=await sb.from('listings').select('*').eq('id',id).single();if(!data)return;setL(data);
+const{data:p}=await sb.from('listing_private').select('address').eq('listing_id',id).maybeSingle();setAd(p?.address||null);
+if(data.owner_id!=user.id){const{data:q}=await sb.from('listing_inquiries').select('status').eq('listing_id',id).eq('seeker_id',user.id).maybeSingle();setIq(q?.status||null);
+if(q?.status=='accepted'){const{data:c}=await sb.from('connections').select('id').or('from_id.eq.'+data.owner_id+',to_id.eq.'+data.owner_id).eq('status','accepted').limit(1);setCid(c?.[0]?.id||null);const{data:o}=await sb.from('profiles').select('name').eq('id',data.owner_id).maybeSingle();setOwn(o?.name||null)}}},[id,user.id]);
+useEffect(()=>{load()},[load]);if(!l)return h`<main><${Back} f=${back}/></main>`;const mine=l.owner_id==user.id,off=l.status!='active';
+return h`<main><${Back} f=${back}/><${Gal} l=${l}/>${off&&h`<div className="card" style=${{borderColor:'var(--bad)'}}><b>${l.status=='filled'?'This flat has been filled':'This listing is closed'}</b><p className="mu">${mine?'Tenants can no longer send requests. You can reopen it any time.':'It is no longer taking new requests.'}</p></div>`}
+<div className="card"><div className="top"><h2>${l.title}</h2><span className=${'bd'+(off?' f':'')}>${ST[l.status]||l.status}</span></div><div className="mu">${l.locality}, ${l.city} · Posted by owner · Zero brokerage</div>
+<p><b className="pc">${inr(l.rent)}/month</b>${l.deposit!=null?' · Deposit '+inr(l.deposit):''}</p>
+<div className="tags"><span className="tg">${bhkOf(l)}</span>${l.property_type&&h`<span className="tg">${lab(PTYPE,l.property_type)}</span>`}${l.furnishing&&h`<span className="tg">${lab(FURN,l.furnishing)}</span>`}<span className="tg">Available: ${lab(AVAIL,l.availability)}</span>${l.parking_two_wheeler&&h`<span className="tg">Two-wheeler parking</span>`}${l.parking_car&&h`<span className="tg">Car parking</span>`}</div>
+<div className="mu">Preferred tenants: ${tenOf(l)}</div>${l.amenities?.length>0&&h`<div className="mu">Amenities: ${l.amenities.join(', ')}</div>`}${l.description&&h`<p>${l.description}</p>`}</div>
+<div className="card"><b>Exact address</b><p className="mu">${ad||'Shared after the owner accepts your request.'}</p>
+${mine?h`<p className="mu">Requests from interested people appear below and in your Inbox.</p><button onClick=${()=>setView({t:'post',edit:id})}>Edit listing</button>
+<button className="g" onClick=${async()=>{if(await setLst(id,off?'active':'filled'))load()}}>${off?'Reopen listing':'Mark as filled (flat is taken)'}</button><button className="d" onClick=${async()=>{if(await delLst(l))back()}}>Delete listing</button>`
+:!iq?(off?h`<button disabled>No longer available</button>`:h`<button onClick=${async()=>{if(!need('The owner will see your profile before replying, so please create it first.'))return;if(await run(sb.rpc('inquire_listing',{lid:id}),'Request sent')){setIq('requested');load()}}}>Show Interest</button>`)
+:iq=='requested'?h`<button disabled>Request Sent ✓</button><p className="mu">Your profile was sent to the owner. You will be able to chat once they accept.</p>`:iq=='declined'?h`<button className="g" disabled>Request declined</button><p className="mu">The owner is not taking this forward.</p>`
+:h`<p className="mu">✅ The owner accepted your request. Chat and contact are now unlocked.</p>${cid&&h`<button onClick=${()=>setView({t:'chat',id:cid,name:own||'Owner'})}>Chat with ${own?fst(own):'owner'}</button>`}`}
+${!mine&&h`<button className="d" onClick=${async()=>{await sb.from('reports').insert({reporter:user.id,reported:l.owner_id,reason:'listing:'+id});toast('Reported. Thank you.')}}>Report this listing</button>`}
+<p className="mu">Never pay any advance, token or brokerage before visiting and meeting the owner.</p></div>${mine&&h`<div className="card"><b>Incoming Requests</b><${Incoming} user=${user} me=${me} lid=${id} all=${true} setView=${setView}/></div>`}</main>`}
+function Post({user,need,back,setView,edit}){const D0={bhk:'2bhk',pt:'apartment',furn:'semi',av:'immediate',ten:['any'],p2:false,pc:false};
+const[f,setF]=useState(D0),[old,setOld]=useState([]),[orig,setOrig]=useState([]),[ph,setPh]=useState([]),[ow,setOw]=useState(!!edit),[bz,setBz]=useState(false),s=k=>v=>setF(x=>({...x,[k]:v}));
+useEffect(()=>{if(!edit)return;(async()=>{const{data:l}=await sb.from('listings').select('*').eq('id',edit).single();const{data:p}=await sb.from('listing_private').select('address').eq('listing_id',edit).maybeSingle();
+if(l){setF({title:l.title,city:l.city,loc:l.locality,addr:p?.address||'',bhk:l.bhk_type||'2bhk',pt:l.property_type||'apartment',rent:l.rent,dep:l.deposit??'',furn:l.furnishing||'semi',av:l.availability||'immediate',ten:l.preferred_tenants&&l.preferred_tenants.length?l.preferred_tenants:['any'],p2:!!l.parking_two_wheeler,pc:!!l.parking_car,am:(l.amenities||[]).join(', '),desc:l.description||''});setOld(l.photos||[]);setOrig(l.photos||[])}})()},[edit]);
+const room=4-old.length-ph.length;
+const pick=async e=>{const fs=[...e.target.files].filter(x=>x.type.startsWith('image/')).slice(0,Math.max(room,0));try{const bs=[];for(const x of fs)bs.push(await shrink(x,1000));setPh(p=>[...p,...bs])}catch(x){toast('Could not read an image')}};
+const tenTog=k=>setF(x=>{let a=x.ten||[];if(k=='any')a=['any'];else{a=a.filter(y=>y!='any');a=a.includes(k)?a.filter(y=>y!=k):[...a,k];if(!a.length)a=['any']}return{...x,ten:a}});
+const save=async()=>{if(!need('People who ask about your flat will see your profile, so please create it first.'))return;
+if(!(f.title&&f.city&&f.loc&&f.addr&&+f.rent>0))return toast('Please fill title, city, area, address and rent');if(!ow)return toast('Please confirm the owner declaration');
+setBz(true);const paths=[];for(const[i,b]of ph.entries()){const p=user.id+'/'+Date.now()+'-'+i+'.jpg';if(!await run(sb.storage.from('listing-photos').upload(p,b,{contentType:'image/jpeg'}))){setBz(false);return}paths.push(p)}
+const row={title:f.title.trim(),city:f.city.trim(),locality:f.loc.trim(),bhk_type:f.bhk,property_type:f.pt,rent:+f.rent,deposit:f.dep===''||f.dep==null?null:+f.dep,furnishing:f.furn,availability:f.av,preferred_tenants:f.ten,parking_two_wheeler:!!f.p2,parking_car:!!f.pc,description:f.desc||null,amenities:(f.am||'').split(',').map(x=>x.trim()).filter(Boolean),photos:[...old,...paths]};
+let id=edit;if(edit){if(!await run(sb.from('listings').update(row).eq('id',edit),'Listing updated')){setBz(false);return}}
+else{const d=await run(sb.from('listings').insert({...row,owner_id:user.id,zero_brokerage_declared:true}).select('id').single());if(!d||d===true){setBz(false);return}id=d.id}
+if(await run(sb.from('listing_private').upsert({listing_id:id,address:f.addr}))){const gone=orig.filter(p=>!old.includes(p));if(gone.length)await sb.storage.from('listing-photos').remove(gone);setView({t:'lst',id})}setBz(false)};
+return h`<main><${Back} f=${back}/><h2>${edit?'Edit your flat':'Post your flat'}</h2><div className="card"><label className="btn g" style=${{margin:0}}>Add photos (${old.length+ph.length}/4)<input type="file" accept="image/*" multiple hidden disabled=${room<=0} onChange=${pick}/></label>
+<div className="row">${old.map(p=>h`<img key=${p} className="th" src=${pub(p)} alt="" onClick=${()=>setOld(o=>o.filter(x=>x!=p))}/>`)}${ph.map((b,i)=>h`<img key=${i} className="th" src=${URL.createObjectURL(b)} alt="" onClick=${()=>setPh(p=>p.filter((_,j)=>j!=i))}/>`)}</div>${old.length+ph.length>0&&h`<p className="mu">Tap a photo to remove it.</p>`}
+<${Inp} l="Title" v=${f.title} set=${s('title')} ph="2 BHK near Clock Tower"/><${Inp} l="City" v=${f.city} set=${s('city')}/><${Inp} l="Area or locality" v=${f.loc} set=${s('loc')}/><${Inp} l="Exact address (shown only to people you accept)" v=${f.addr} set=${s('addr')}/>
+<${Ch} l="BHK type" v=${f.bhk} set=${s('bhk')} o=${BHK}/><${Ch} l="Property type" v=${f.pt} set=${s('pt')} o=${PTYPE}/><${Inp} l="Monthly rent (₹)" v=${f.rent} set=${s('rent')} t="number"/><${Inp} l="Security deposit (₹)" v=${f.dep} set=${s('dep')} t="number"/>
+<${Ch} l="Furnishing status" v=${f.furn} set=${s('furn')} o=${FURN}/><${Ch} l="Availability" v=${f.av} set=${s('av')} o=${AVAIL}/>
+<label>Preferred tenants (select all that apply)</label><${Pills} o=${TEN} v=${f.ten} on=${tenTog}/>
+<label>Parking available</label><${Pills} o=${[['p2','Two-wheeler'],['pc','Car']]} v=${[f.p2&&'p2',f.pc&&'pc'].filter(Boolean)} on=${x=>setF(y=>({...y,[x]:!y[x]}))}/>
+<${Inp} l="Other amenities (comma separated)" v=${f.am} set=${s('am')} ph="WiFi, geyser, lift"/><${Inp} l="Description" v=${f.desc} set=${s('desc')}/></div>
+<div className="card">${!edit&&h`<label className="cb"><input type="checkbox" checked=${ow} onChange=${e=>setOw(e.target.checked)}/> I am the owner or authorised to rent this out. I will not charge any brokerage or commission, and all details are true.</label>`}<button disabled=${bz} onClick=${save}>${bz?'Saving…':edit?'Save changes':'Post listing'}</button></div></main>`}
+
+/* ---------- Safety / account ---------- */
+function More({user,setView}){return h`<main><h2>Safety and account</h2><div className="card"><b>First-meeting safety</b><ul className="mu"><li>Meet in a public place, in daytime.</li><li>Tell a friend where you are going.</li><li>See the flat and read the agreement before paying.</li><li>Never send advance money to someone you haven’t met.</li><li>Check the landlord allows sharing; follow local police verification rules.</li></ul><p className="mu">Emergency: Police 112 · Women helpline 181</p></div>
+<div className="card"><b>Legal</b><p><a href="terms-of-service.html" target="_blank" rel="noopener">Terms of Service</a><br/><a href="privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a></p></div><div className="card"><b>Grievance Officer and support</b><p className="mu">Questions, privacy requests, safety concerns or reports: <a href="mailto:aryan92290@gmail.com">aryan92290@gmail.com</a>. We aim to reply within 24 hours.</p></div>
+<button onClick=${()=>setView({t:'edit'})}>Edit my profile</button><button className="g" onClick=${()=>sb.auth.signOut()}>Sign out</button>
+<button className="d" onClick=${()=>deleteAccount(user)}>Delete account permanently</button></main>`}
+
+/* ---------- app shell ---------- */
+function Main({user}){const[me,setMe]=useState(undefined),[tab,setTab]=useState('ppl'),[view,setView]=useState(null),[open,setOpen]=useState(false);
+const loadMe=useCallback(async()=>{const{data}=await sb.from('profiles').select('*').eq('id',user.id).maybeSingle();setMe(data?.accepted_terms_at?data:null)},[user.id]);useEffect(()=>{loadMe()},[loadMe]);
+/* every hook must run before any early return */
+useEffect(()=>{const k=e=>e.key=='Escape'&&setOpen(false);window.addEventListener('keydown',k);return()=>window.removeEventListener('keydown',k)},[]);
+if(me===undefined)return h`<main>Loading…</main>`;
+const need=why=>{if(me)return true;toast(why);setView({t:'edit'});return false},back=()=>setView(null);
+let body;if(view?.t=='edit')body=h`<${Form} me=${me} user=${user} done=${()=>{loadMe();setView(null)}} cancel=${me?back:null}/>`;
+else if(view?.t=='chat')body=h`<${Chat} v=${view} user=${user} back=${back}/>`;else if(view?.t=='lst')body=h`<${Listing} id=${view.id} user=${user} me=${me} need=${need} back=${back} setView=${setView}/>`;else if(view?.t=='post')body=h`<${Post} user=${user} need=${need} back=${back} setView=${setView} edit=${view.edit}/>`;
+else body={ppl:h`<${People} me=${me} user=${user} setView=${setView}/>`,inb:h`<${Inbox} me=${me} user=${user} setView=${setView}/>`,flt:h`<${Flats} user=${user} setView=${setView}/>`,more:h`<${More} user=${user} setView=${setView}/>`}[tab];
+const items=[['ppl','👥','People'],['inb','💬','Inbox'],['flt','🏠','Flats'],['more','🛡️','Safety & account']];
+const go=(k,v)=>{setTab(k);setView(v||null);setOpen(false);window.scrollTo(0,0)};
+const title=view?.t=='edit'?'Edit profile':view?.t=='chat'?'Chat':view?.t=='lst'?'Flat details':view?.t=='post'?(view.edit?'Edit your flat':'Post your flat'):items.find(i=>i[0]==tab)[2];
+return h`<div><header className="bar"><button aria-label="Open menu" aria-expanded=${open} onClick=${()=>setOpen(true)}>☰</button><b>${title}</b></header>
+${open&&h`<div className="ov" onClick=${()=>setOpen(false)}></div>`}
+<aside className=${'dr'+(open?' on':'')} aria-hidden=${!open}><h3>🏠 FlatMatch</h3>
+${items.map(([k,ic,t])=>h`<div key=${k} className=${'mi'+(tab==k&&!view?' on':'')} onClick=${()=>go(k)}><span>${ic}</span>${t}</div>`)}<hr/>
+<div className="mi" onClick=${()=>go(tab,{t:'post'})}><span>➕</span>Post your flat</div><div className="mi" onClick=${()=>go(tab,{t:'edit'})}><span>👤</span>Edit my profile</div><hr/><a className="mi" href="terms-of-service.html" target="_blank" rel="noopener"><span>📄</span>Terms of Service</a><a className="mi" href="privacy-policy.html" target="_blank" rel="noopener"><span>🔒</span>Privacy Policy</a><div className="mi" onClick=${()=>sb.auth.signOut()}><span>🚪</span>Sign out</div></aside>
+${body}</div>`}
+function App(){const[s,setS]=useState(undefined),[rec,setRec]=useState(RECOVERY);
+useEffect(()=>{sb.auth.getSession().then(({data})=>setS(data.session));
+const{data}=sb.auth.onAuthStateChange((ev,x)=>{if(ev==='PASSWORD_RECOVERY')setRec(true);setS(x)});const f=()=>setRec(true);window.addEventListener('fm-recovery',f);
+return()=>{data.subscription.unsubscribe();window.removeEventListener('fm-recovery',f)}},[]);
+const finish=async ok=>{RECOVERY=false;setRec(false);try{history.replaceState(null,'',location.pathname)}catch(e){}if(ok)toast('Password updated. You are signed in.');else await sb.auth.signOut({scope:'local'})};
+if(CFG.url.includes('YOUR-PROJECT'))return h`<main><h2>Almost there</h2><p>Open <b>index.html</b> in a text editor and paste your Supabase project URL and anon key into the <b>CFG</b> line near the top of the script.</p></main>`;
+if(s===undefined)return h`<main>Loading…</main>`;
+return h`<div>${s?h`<${Main} user=${s.user} key=${s.user.id}/>`:h`<${Auth}/>`}${rec&&h`<${SetPw} done=${finish}/>`}</div>`}
+class Boundary extends React.Component{constructor(p){super(p);this.state={e:null}}static getDerivedStateFromError(e){return{e}}
+render(){return this.state.e?h`<main><h2>Something went wrong</h2><p className="mu">${String(this.state.e&&this.state.e.message||this.state.e)}</p><button onClick=${()=>location.reload()}>Reload</button></main>`:this.props.children}}
+window.addEventListener('error',e=>{const r=document.getElementById('root');if(r&&!r.firstChild)fatal(e.message)});
+ReactDOM.createRoot(document.getElementById('root')).render(h`<${Boundary}><${App}/><//>`);
+</script></body></html>
